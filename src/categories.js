@@ -5,7 +5,7 @@ import theOffice from './quotes/the-office.json'
 import memes from './quotes/memes.json'
 import { RocketIcon, SmileIcon, StarIcon, TerminalIcon } from './components/icons'
 import Mustache from './components/art/Mustache'
-import Bobblehead from './components/art/Bobblehead'
+import CoffeeMug from './components/art/CoffeeMug'
 
 // Motivation quotes come from ZenQuotes. A GitHub workflow downloads a fresh
 // batch into public/quotes.json every Monday (see .github/workflows/fetch-quotes.yml).
@@ -53,7 +53,7 @@ export const CATEGORIES = [
   {
     id: 'the-office',
     label: 'The Office',
-    art: Bobblehead,
+    art: CoffeeMug,
     load: async () => theOffice,
   },
   {

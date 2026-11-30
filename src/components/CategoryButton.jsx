@@ -2,7 +2,7 @@ import { useState } from 'react'
 import './CategoryButton.css'
 
 // One compact category button. It shows either a line icon or, for
-// categories with `art` (the mustache, the bobblehead), a small drawing
+// categories with `art` (the mustache, the coffee mug), a small drawing
 // that plays its animation on every click.
 function CategoryButton({ category, isActive, onClick }) {
   const [isAnimating, setIsAnimating] = useState(false)

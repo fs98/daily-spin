@@ -1,6 +1,7 @@
 .mustache {
-  width: 46px;
-  height: 19px;
+  /* fits inside the 40px icon slot of a category button */
+  width: 40px;
+  height: 16px;
   overflow: visible;
   transform-origin: 50% 40%;
   transition: transform 0.2s ease;

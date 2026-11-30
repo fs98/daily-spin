@@ -230,9 +230,6 @@ function AuthorInfo({ quote }) {
           {quote.author}
         </ExternalLink>
         {context}
-        <ExternalLink className="author-google" href={googleUrl(quote.lookup ?? quote.author)}>
-          Google
-        </ExternalLink>
       </p>
 
       {check.status === 'idle' ? (

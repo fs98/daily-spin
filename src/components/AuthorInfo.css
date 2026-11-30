@@ -17,19 +17,6 @@
   color: var(--k-purple);
 }
 
-.author-google {
-  margin-left: 12px;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--k-slate);
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.author-google:hover {
-  color: var(--k-ink);
-}
-
 .shitty-button {
   margin-top: 14px;
   padding: 8px 14px;

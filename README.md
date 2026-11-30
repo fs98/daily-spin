@@ -42,7 +42,7 @@ To add a whole new button, add an entry to `src/categories.js`.
 
 ## Author links and the "Is this a shitty human?" check
 
-- The author's name links to their Wikipedia article (memes link to Know Your Meme). A small Google link sits next to it.
+- The author's name links to their Wikipedia article (memes link to Know Your Meme).
 - "Is this a shitty human?" collects evidence from three free sources, straight from the browser:
   1. Wikidata's "convicted of" records
   2. The categories Wikipedia files the person under, like "American people convicted of fraud"
