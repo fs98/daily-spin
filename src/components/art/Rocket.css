@@ -1,0 +1,102 @@
+/* Rocket: icon for the "Motivation" chip in Daily Spin */
+
+.rocket {
+  /* Tile colour: light lilac by default, white when the chip is selected */
+  --rocket-tile: #f8e9ff;
+
+  display: block;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  overflow: visible;
+}
+
+.category-chip[aria-pressed='true'] .rocket {
+  --rocket-tile: #ffffff;
+}
+
+.rocket__tile {
+  fill: var(--rocket-tile);
+}
+
+/* Transforms use the 40 x 40 viewBox as their coordinate system */
+.rocket__figure,
+.rocket__ship,
+.rocket__exhaust {
+  transform-box: view-box;
+}
+
+/* Squash and launch from the bottom centre of the rocket */
+.rocket__figure {
+  transform-origin: 20px 31px;
+}
+
+/* The exhaust stretches down from where it leaves the rocket */
+.rocket__exhaust {
+  transform-origin: 20px 29.5px;
+}
+
+.rocket__ship {
+  transition: transform 0.2s ease-out;
+}
+
+/* Hover: the rocket lifts a little. Only on devices that really hover. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .category-chip:hover .rocket__ship {
+    transform: translateY(-1.5px);
+  }
+}
+
+/* Click: 0.8 s squat, blast-off and bouncy landing, played once */
+.rocket__figure.is-animating {
+  animation: rocket-blast 0.8s ease-out;
+}
+
+.rocket__figure.is-animating .rocket__exhaust {
+  animation: rocket-exhaust 0.8s ease-out;
+}
+
+@keyframes rocket-blast {
+  0%,
+  100% {
+    transform: none;
+  }
+  15% {
+    transform: translateY(0) scale(1.06, 0.9);
+  }
+  45% {
+    transform: translateY(-4.5px) scale(0.95, 1.06);
+  }
+  70% {
+    transform: translateY(1px) scale(1.04, 0.96);
+  }
+  85% {
+    transform: translateY(-1px) scale(1, 1);
+  }
+}
+
+@keyframes rocket-exhaust {
+  0%,
+  100% {
+    transform: none;
+  }
+  15% {
+    transform: scaleY(0.4);
+  }
+  45% {
+    transform: scaleY(2.2);
+  }
+  70% {
+    transform: scaleY(1);
+  }
+}
+
+/* Reduce motion: no click animation and no hover movement.
+   Rocket.jsx calls onAnimationEnd right away in this case. */
+@media (prefers-reduced-motion: reduce) {
+  .rocket__figure,
+  .rocket__figure * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

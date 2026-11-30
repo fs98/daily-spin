@@ -41,29 +41,13 @@
   box-shadow: none;
 }
 
-/* Icon and drawing share one 40x40 slot, so labels line up */
-.chip-icon,
+/* Every icon is 40x40 with its own lilac tile, so labels line up */
 .chip-art {
   display: grid;
   flex: none;
   place-items: center;
   width: 40px;
   height: 40px;
-}
-
-.chip-icon {
-  color: var(--k-purple);
-  background: var(--k-lilac-3);
-  border-radius: 10px;
-}
-
-.chip-icon svg {
-  width: 20px;
-  height: 20px;
-}
-
-.category-chip[aria-pressed='true'] .chip-icon {
-  background: var(--k-white);
 }
 
 /* Long names wrap onto a second line instead of getting cut off */

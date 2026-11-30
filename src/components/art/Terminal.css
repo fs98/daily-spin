@@ -1,0 +1,103 @@
+/* Terminal: icon for the "Tech" chip in Daily Spin */
+
+.terminal {
+  /* Tile colour: light lilac by default, white when the chip is selected */
+  --terminal-tile: #f8e9ff;
+
+  display: block;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  overflow: visible;
+}
+
+.category-chip[aria-pressed='true'] .terminal {
+  --terminal-tile: #ffffff;
+}
+
+.terminal__tile {
+  fill: var(--terminal-tile);
+}
+
+/* Transforms use the 40 x 40 viewBox as their coordinate system */
+.terminal__figure,
+.terminal__prompt {
+  transform-box: view-box;
+}
+
+/* The window presses in around its centre */
+.terminal__figure {
+  transform-origin: 20px 20px;
+}
+
+.terminal__prompt {
+  transition: transform 0.2s ease-out;
+}
+
+/* Hover: the prompt nudges forward. Only on devices that really hover. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .category-chip:hover .terminal__prompt {
+    transform: translateX(1.5px);
+  }
+}
+
+/* Click: 0.8 s press and pop while the cursor blinks, played once */
+.terminal__figure.is-animating {
+  animation: terminal-press 0.8s ease-out;
+}
+
+/* step-end makes the cursor switch on and off sharply, like a real one */
+.terminal__figure.is-animating .terminal__cursor {
+  animation: terminal-blink 0.8s step-end;
+}
+
+@keyframes terminal-press {
+  0%,
+  100% {
+    transform: none;
+  }
+  15% {
+    transform: scale(0.93);
+  }
+  35% {
+    transform: scale(1.05);
+  }
+  55% {
+    transform: scale(0.99);
+  }
+}
+
+@keyframes terminal-blink {
+  0% {
+    opacity: 1;
+  }
+  12% {
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  37% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  62% {
+    opacity: 0;
+  }
+  75%,
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Reduce motion: no click animation and no hover movement.
+   Terminal.jsx calls onAnimationEnd right away in this case. */
+@media (prefers-reduced-motion: reduce) {
+  .terminal__figure,
+  .terminal__figure * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -3,9 +3,13 @@ import celebrities from './quotes/celebrities.json'
 import tech from './quotes/tech.json'
 import theOffice from './quotes/the-office.json'
 import memes from './quotes/memes.json'
-import { RocketIcon, SmileIcon, StarIcon, TerminalIcon } from './components/icons'
+// Animated icons, designed in Claude Design. Each one sits on its own lilac tile.
+import Rocket from './components/art/Rocket'
 import Mustache from './components/art/Mustache'
+import Star from './components/art/Star'
+import Terminal from './components/art/Terminal'
 import CoffeeMug from './components/art/CoffeeMug'
+import LaughingFace from './components/art/LaughingFace'
 
 // Motivation quotes come from ZenQuotes. A GitHub workflow downloads a fresh
 // batch into public/quotes.json every Monday (see .github/workflows/fetch-quotes.yml).
@@ -23,13 +27,13 @@ async function loadZenQuotes() {
 }
 
 // The buttons on the page, in order. The hand-picked lists live in src/quotes/.
-// A category with `art` shows a small animated drawing instead of a line icon.
+// Each category has an animated icon (`art`) that plays when its button is clicked.
 
 export const CATEGORIES = [
   {
     id: 'motivation',
     label: 'Motivation',
-    icon: RocketIcon,
+    art: Rocket,
     load: loadZenQuotes,
   },
   {
@@ -41,13 +45,13 @@ export const CATEGORIES = [
   {
     id: 'celebrities',
     label: 'Celebrities',
-    icon: StarIcon,
+    art: Star,
     load: async () => celebrities,
   },
   {
     id: 'tech',
     label: 'Tech',
-    icon: TerminalIcon,
+    art: Terminal,
     load: async () => tech,
   },
   {
@@ -59,7 +63,7 @@ export const CATEGORIES = [
   {
     id: 'memes',
     label: 'Memes',
-    icon: SmileIcon,
+    art: LaughingFace,
     load: async () => memes,
   },
 ]

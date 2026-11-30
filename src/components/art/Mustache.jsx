@@ -1,30 +1,72 @@
-import './Mustache.css'
+import { useEffect, useRef } from "react";
+import "./Mustache.css";
 
-// The Steve Harvey button: a big, proud mustache that wiggles when clicked.
-function Mustache({ isAnimating, onAnimationEnd }) {
+/**
+ * Icon for the "Steve Harvey" category chip in Daily Spin.
+ * A bold, thick mustache on a lilac tile (the mustache only, no face).
+ * On click it stretches, then wiggles side to side and settles (0.8 s).
+ * On hover over the chip, it tilts a little.
+ *
+ * Props
+ * - isAnimating: true while the click animation should play
+ * - onAnimationEnd: called once when the click animation has finished
+ */
+export default function Mustache({ isAnimating = false, onAnimationEnd }) {
+  const onEndRef = useRef(onAnimationEnd);
+
+  useEffect(() => {
+    onEndRef.current = onAnimationEnd;
+  });
+
+  // With "reduce motion" on, the CSS switches the animation off, so the browser
+  // never fires animationend. Report the end right away so the parent can reset
+  // isAnimating.
+  useEffect(() => {
+    if (!isAnimating || typeof window === "undefined") return;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+      onEndRef.current?.();
+    }
+  }, [isAnimating]);
+
+  // Ignore animationend events that bubble up from child elements. Only the
+  // group's own animation counts as the end.
+  const handleAnimationEnd = (event) => {
+    if (event.target !== event.currentTarget) return;
+    onEndRef.current?.(event);
+  };
+
   return (
     <svg
-      className={isAnimating ? 'mustache is-animating' : 'mustache'}
-      onAnimationEnd={onAnimationEnd}
-      viewBox="0 0 200 80"
+      className="mustache"
+      viewBox="0 0 40 40"
+      width="40"
+      height="40"
       aria-hidden="true"
+      focusable="false"
     >
-      <path
-        className="mustache-hair"
-        d="M100 20 C92 10 76 6 60 8 C40 10 22 22 12 40 C6 50 4 60 8 66 C12 70 20 68 26 62 C36 54 50 54 64 58 C78 62 90 62 100 54 C110 62 122 62 136 58 C150 54 164 54 174 62 C180 68 188 70 192 66 C196 60 194 50 188 40 C178 22 160 10 140 8 C124 6 108 10 100 20 Z"
-      />
-      <g className="mustache-texture">
-        <path d="M84 22 C80 30 78 38 78 48" />
-        <path d="M70 18 C64 26 60 36 58 46" />
-        <path d="M54 20 C46 28 40 38 36 50" />
-        <path d="M38 28 C30 36 24 46 20 56" />
-        <path d="M116 22 C120 30 122 38 122 48" />
-        <path d="M130 18 C136 26 140 36 142 46" />
-        <path d="M146 20 C154 28 160 38 164 50" />
-        <path d="M162 28 C170 36 176 46 180 56" />
+      <rect className="mustache__tile" width="40" height="40" rx="10" fill="#F8E9FF" />
+
+      <g
+        className={`mustache__figure${isAnimating ? " is-animating" : ""}`}
+        onAnimationEnd={handleAnimationEnd}
+      >
+        <g className="mustache__shape">
+          <path
+            d="M20 17.5C22 14.8 26 13.8 29 15.3C31.8 16.8 33.5 20.5 34 25C31 25.3 27.5 24.8 24.8 24C22.8 23.4 21.2 22.6 20 21.5C18.8 22.6 17.2 23.4 15.2 24C12.5 24.8 9 25.3 6 25C6.5 20.5 8.2 16.8 11 15.3C14 13.8 18 14.8 20 17.5Z"
+            fill="#C289DC"
+            stroke="#131C32"
+            strokeWidth="2"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M24.2 17.4c1.5-.6 3-.5 4.2.2"
+            fill="none"
+            stroke="#FFFFFF"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+        </g>
       </g>
     </svg>
-  )
+  );
 }
-
-export default Mustache

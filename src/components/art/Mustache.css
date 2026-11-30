@@ -1,53 +1,76 @@
+/* Mustache: icon for the "Steve Harvey" chip in Daily Spin */
+
 .mustache {
-  /* fits inside the 40px icon slot of a category button */
+  /* Tile colour: light lilac by default, white when the chip is selected */
+  --mustache-tile: #f8e9ff;
+
+  display: block;
+  flex-shrink: 0;
   width: 40px;
-  height: 16px;
+  height: 40px;
   overflow: visible;
-  transform-origin: 50% 40%;
-  transition: transform 0.2s ease;
 }
 
-.mustache-hair {
-  fill: var(--k-ink);
+.category-chip[aria-pressed='true'] .mustache {
+  --mustache-tile: #ffffff;
 }
 
-.mustache-texture path {
-  fill: none;
-  stroke: var(--k-slate);
-  stroke-width: 2;
-  stroke-linecap: round;
-  opacity: 0.7;
+.mustache__tile {
+  fill: var(--mustache-tile);
 }
 
-.category-chip:hover .mustache {
-  transform: scale(1.1);
+/* Transforms use the 40 x 40 viewBox as their coordinate system,
+   and turn around the centre of the mustache */
+.mustache__figure,
+.mustache__shape {
+  transform-box: view-box;
+  transform-origin: 20px 20px;
 }
 
-.mustache.is-animating {
-  animation: mustache-wiggle 0.6s ease-in-out;
+.mustache__shape {
+  transition: transform 0.2s ease-out;
+}
+
+/* Hover: the mustache tilts a little. Only on devices that really hover. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .category-chip:hover .mustache__shape {
+    transform: rotate(-5deg);
+  }
+}
+
+/* Click: 0.8 s stretch and side-to-side wiggle, played once */
+.mustache__figure.is-animating {
+  animation: mustache-wiggle 0.8s ease-out;
 }
 
 @keyframes mustache-wiggle {
   0%,
   100% {
-    transform: rotate(0deg) scale(1);
+    transform: none;
   }
-  20% {
-    transform: rotate(-10deg) scale(1.12);
+  15% {
+    transform: scale(1.12, 0.88) rotate(0deg);
   }
-  40% {
-    transform: rotate(9deg) scale(1.12);
+  30% {
+    transform: scale(1, 1) rotate(-10deg);
+  }
+  45% {
+    transform: scale(1, 1) rotate(8deg);
   }
   60% {
-    transform: rotate(-6deg) scale(1.06);
+    transform: scale(1, 1) rotate(-5deg);
   }
-  80% {
-    transform: rotate(3deg) scale(1.02);
+  78% {
+    transform: scale(1, 1) rotate(2deg);
   }
 }
 
+/* Reduce motion: no click animation and no hover movement.
+   Mustache.jsx calls onAnimationEnd right away in this case. */
 @media (prefers-reduced-motion: reduce) {
-  .mustache.is-animating {
-    animation: none;
+  .mustache__figure,
+  .mustache__figure * {
+    animation: none !important;
+    transition: none !important;
   }
 }

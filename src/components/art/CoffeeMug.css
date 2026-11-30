@@ -1,9 +1,8 @@
 /* CoffeeMug: icon for "The Office" chip in Daily Spin */
 
 .coffee-mug {
-  /* Tile colour, matched to the other icon tiles: light lilac normally,
-     white when the button is selected (see the rule below). */
-  --coffee-mug-tile: var(--k-lilac-3);
+  /* Tile colour: light lilac by default, white when the chip is selected */
+  --coffee-mug-tile: #f8e9ff;
 
   display: block;
   flex-shrink: 0;
@@ -12,22 +11,22 @@
   overflow: visible;
 }
 
+.category-chip[aria-pressed='true'] .coffee-mug {
+  --coffee-mug-tile: #ffffff;
+}
+
 .coffee-mug__tile {
   fill: var(--coffee-mug-tile);
 }
 
-.category-chip[aria-pressed='true'] .coffee-mug {
-  --coffee-mug-tile: var(--k-white);
-}
-
 /* Transforms use the 40 x 40 viewBox as their coordinate system */
-.coffee-mug__body,
+.coffee-mug__figure,
 .coffee-mug__steam {
   transform-box: view-box;
 }
 
 /* Squash and hop from the bottom centre of the mug */
-.coffee-mug__body {
+.coffee-mug__figure {
   transform-origin: 20px 30.5px;
 }
 
@@ -36,18 +35,18 @@
 }
 
 /* Hover: the steam lifts a little. Only on devices that really hover. */
-@media (hover: hover) {
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .category-chip:hover .coffee-mug__steam {
     transform: translateY(-2px);
   }
 }
 
 /* Click: 0.8 s squash, hop and steam puff, played once */
-.coffee-mug__body.is-animating {
+.coffee-mug__figure.is-animating {
   animation: coffee-mug-hop 0.8s ease-out;
 }
 
-.coffee-mug__body.is-animating .coffee-mug__steam {
+.coffee-mug__figure.is-animating .coffee-mug__steam {
   animation: coffee-mug-steam-puff 0.8s ease-out;
 }
 
@@ -86,13 +85,9 @@
 /* Reduce motion: no click animation and no hover movement.
    CoffeeMug.jsx calls onAnimationEnd right away in this case. */
 @media (prefers-reduced-motion: reduce) {
-  .coffee-mug__body,
-  .coffee-mug__steam {
+  .coffee-mug__figure,
+  .coffee-mug__figure * {
     animation: none !important;
     transition: none !important;
-  }
-
-  .category-chip:hover .coffee-mug__steam {
-    transform: none;
   }
 }

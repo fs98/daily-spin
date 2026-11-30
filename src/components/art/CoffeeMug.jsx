@@ -28,7 +28,7 @@ export default function CoffeeMug({ isAnimating = false, onAnimationEnd }) {
   }, [isAnimating]);
 
   // The steam has its own animation, and its animationend bubbles up to this
-  // group too. Only the group's own hop counts as the end of the animation.
+  // group too. Only the group's own animation counts as the end.
   const handleAnimationEnd = (event) => {
     if (event.target !== event.currentTarget) return;
     onEndRef.current?.(event);
@@ -43,10 +43,10 @@ export default function CoffeeMug({ isAnimating = false, onAnimationEnd }) {
       aria-hidden="true"
       focusable="false"
     >
-      <rect className="coffee-mug__tile" width="40" height="40" rx="10" fill="#F2D7FF" />
+      <rect className="coffee-mug__tile" width="40" height="40" rx="10" fill="#F8E9FF" />
 
       <g
-        className={`coffee-mug__body${isAnimating ? " is-animating" : ""}`}
+        className={`coffee-mug__figure${isAnimating ? " is-animating" : ""}`}
         onAnimationEnd={handleAnimationEnd}
       >
         <g

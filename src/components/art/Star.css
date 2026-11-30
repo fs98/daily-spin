@@ -1,0 +1,107 @@
+/* Star: icon for the "Celebrities" chip in Daily Spin */
+
+.star {
+  /* Tile colour: light lilac by default, white when the chip is selected */
+  --star-tile: #f8e9ff;
+
+  display: block;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  overflow: visible;
+}
+
+.category-chip[aria-pressed='true'] .star {
+  --star-tile: #ffffff;
+}
+
+.star__tile {
+  fill: var(--star-tile);
+}
+
+/* Transforms use the 40 x 40 viewBox as their coordinate system */
+.star__figure,
+.star__shape,
+.star__sparkle {
+  transform-box: view-box;
+}
+
+/* The star pops and turns around its own centre */
+.star__figure,
+.star__shape {
+  transform-origin: 20px 21px;
+}
+
+/* The sparkle twinkles around its own centre */
+.star__sparkle {
+  transform-origin: 30.5px 9.5px;
+}
+
+.star__shape {
+  transition: transform 0.2s ease-out;
+}
+
+/* Hover: the star tilts a little. Only on devices that really hover. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .category-chip:hover .star__shape {
+    transform: rotate(-8deg);
+  }
+}
+
+/* Click: 0.8 s pop, twist and sparkle, played once */
+.star__figure.is-animating {
+  animation: star-twinkle 0.8s ease-out;
+}
+
+.star__figure.is-animating .star__sparkle {
+  animation: star-sparkle 0.8s ease-out;
+}
+
+@keyframes star-twinkle {
+  0%,
+  100% {
+    transform: none;
+  }
+  20% {
+    transform: scale(0.85) rotate(-12deg);
+  }
+  50% {
+    transform: scale(1.18) rotate(10deg);
+  }
+  70% {
+    transform: scale(0.96) rotate(-4deg);
+  }
+}
+
+/* Ends a quarter turn round, which looks the same as the start for a plus */
+@keyframes star-sparkle {
+  0% {
+    transform: none;
+    opacity: 1;
+  }
+  25% {
+    transform: scale(0.2) rotate(0deg);
+    opacity: 0;
+  }
+  55% {
+    transform: scale(1.25) rotate(90deg);
+    opacity: 1;
+  }
+  80% {
+    transform: scale(0.9) rotate(90deg);
+  }
+  100% {
+    transform: scale(1) rotate(90deg);
+    opacity: 1;
+  }
+}
+
+/* Reduce motion: no click animation and no hover movement.
+   Star.jsx calls onAnimationEnd right away in this case. */
+@media (prefers-reduced-motion: reduce) {
+  .star__figure,
+  .star__figure * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

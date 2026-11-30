@@ -1,0 +1,110 @@
+/* LaughingFace: icon for the "Memes" chip in Daily Spin */
+
+.laughing-face {
+  /* Tile colour: light lilac by default, white when the chip is selected */
+  --laughing-face-tile: #f8e9ff;
+
+  display: block;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  overflow: visible;
+}
+
+.category-chip[aria-pressed='true'] .laughing-face {
+  --laughing-face-tile: #ffffff;
+}
+
+.laughing-face__tile {
+  fill: var(--laughing-face-tile);
+}
+
+/* Transforms use the 40 x 40 viewBox as their coordinate system */
+.laughing-face__figure,
+.laughing-face__head,
+.laughing-face__mouth {
+  transform-box: view-box;
+}
+
+/* The face bounces from its chin */
+.laughing-face__figure {
+  transform-origin: 20px 31px;
+}
+
+/* The face tilts around its centre */
+.laughing-face__head {
+  transform-origin: 20px 20px;
+  transition: transform 0.2s ease-out;
+}
+
+/* The mouth opens downwards from its top edge */
+.laughing-face__mouth {
+  transform-origin: 20px 21.5px;
+}
+
+/* Hover: the face tilts a little. Only on devices that really hover. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .category-chip:hover .laughing-face__head {
+    transform: rotate(-8deg);
+  }
+}
+
+/* Click: 0.8 s laughing bounce with the mouth opening and closing, played once */
+.laughing-face__figure.is-animating {
+  animation: laughing-face-laugh 0.8s ease-out;
+}
+
+.laughing-face__figure.is-animating .laughing-face__mouth {
+  animation: laughing-face-mouth 0.8s ease-out;
+}
+
+@keyframes laughing-face-laugh {
+  0%,
+  100% {
+    transform: none;
+  }
+  12% {
+    transform: translateY(-2px) rotate(-4deg) scale(1, 1);
+  }
+  24% {
+    transform: translateY(1px) rotate(3deg) scale(1.03, 0.96);
+  }
+  36% {
+    transform: translateY(-2px) rotate(-3deg) scale(1, 1);
+  }
+  48% {
+    transform: translateY(1px) rotate(2deg) scale(1.03, 0.97);
+  }
+  60% {
+    transform: translateY(-1.5px) rotate(-1deg) scale(1, 1);
+  }
+  78% {
+    transform: translateY(0.5px) rotate(0deg) scale(1, 1);
+  }
+}
+
+@keyframes laughing-face-mouth {
+  0%,
+  100% {
+    transform: none;
+  }
+  12%,
+  36%,
+  60% {
+    transform: scaleY(1.18);
+  }
+  24%,
+  48% {
+    transform: scaleY(0.8);
+  }
+}
+
+/* Reduce motion: no click animation and no hover movement.
+   LaughingFace.jsx calls onAnimationEnd right away in this case. */
+@media (prefers-reduced-motion: reduce) {
+  .laughing-face__figure,
+  .laughing-face__figure * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
