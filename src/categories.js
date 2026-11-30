@@ -35,6 +35,8 @@ export const CATEGORIES = [
     label: 'Motivation',
     art: Rocket,
     load: loadZenQuotes,
+    // ZenQuotes' free API asks for a credit with a link back to them
+    credit: { name: 'ZenQuotes', url: 'https://zenquotes.io/' },
   },
   {
     id: 'steve-harvey',

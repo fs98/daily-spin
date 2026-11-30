@@ -100,18 +100,6 @@ function App() {
         />
       </main>
 
-      <footer className="footer">
-        Motivation quotes provided by{' '}
-        <a href="https://zenquotes.io/" target="_blank" rel="noreferrer">
-          ZenQuotes
-        </a>
-        . The shitty-human check reads{' '}
-        <a href="https://en.wikipedia.org/" target="_blank" rel="noreferrer">
-          Wikipedia
-        </a>
-        .
-      </footer>
-
       <svg className="chevron-watermark" viewBox="140 130 1121 500" aria-hidden="true">
         <path d="M140 630H346.631L521.737 380.027L346.631 130H140L315.106 379.973L140 630Z" />
         <path d="M521.734 630H728.365L903.471 380.027L728.365 130H521.734L696.84 379.973L521.734 630Z" />

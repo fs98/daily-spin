@@ -7,8 +7,7 @@
 }
 
 .topbar,
-.page,
-.footer {
+.page {
   position: relative;
   z-index: 1;
   width: 100%;
@@ -70,23 +69,6 @@
   margin: 28px 0 20px;
 }
 
-.footer {
-  padding-top: 8px;
-  padding-bottom: 28px;
-  font-size: 13px;
-  color: var(--k-slate);
-}
-
-.footer a {
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.footer a:hover {
-  color: var(--k-ink);
-}
-
 /* The Kertos » motif, barely visible in the bottom-right corner */
 .chevron-watermark {
   position: absolute;
@@ -114,8 +96,7 @@
 
 @media (max-width: 640px) {
   .topbar,
-  .page,
-  .footer {
+  .page {
     padding-left: 16px;
     padding-right: 16px;
   }

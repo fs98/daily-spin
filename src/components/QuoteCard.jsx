@@ -19,10 +19,17 @@ function QuoteCard({ status, quote, category, spinCount, onSpinAgain }) {
         // The key makes React redraw the quote, which replays the fade-in
         // and resets the shitty-human check.
         <div className="quote-body" key={spinCount}>
-          <span className="quote-eyebrow">{category.label}</span>
           <blockquote className="quote-text">{quote.quote}</blockquote>
           {quote.gif && <MemeGif id={quote.gif} description={`${quote.author} GIF`} />}
           <AuthorInfo quote={quote} />
+          {category.credit && (
+            <p className="quote-credit">
+              Quote via{' '}
+              <a href={category.credit.url} target="_blank" rel="noreferrer">
+                {category.credit.name}
+              </a>
+            </p>
+          )}
           <button type="button" className="spin-again" onClick={onSpinAgain}>
             Spin again
           </button>
