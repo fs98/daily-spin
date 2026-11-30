@@ -1,81 +1,128 @@
 .app {
-  height: 100vh;
-  display: flex;
-  background-color: #fafafa;
-}
-
-.sidebar {
-  width: 280px;
-  padding: 3rem;
-  display: flex;
-  align-items: center;
-  border-right: 1px solid rgba(33, 43, 69, 0.08);
-}
-
-.main-content {
-  flex: 1;
+  position: relative;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  padding: 3rem;
+  overflow: hidden;
 }
 
-.app-header {
-  text-align: center;
-  margin-bottom: 2rem;
+.topbar,
+.page,
+.footer {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding-left: 32px;
+  padding-right: 32px;
 }
 
-.app-header h1 {
-  font-size: 1.5rem;
-  font-weight: 600;
+.topbar {
+  padding-top: 28px;
+}
+
+.topbar-logo {
+  display: block;
+  width: 104px;
+  height: auto;
+  color: var(--k-ink);
+}
+
+.page {
+  flex: 1;
+  padding-top: 56px;
+  padding-bottom: 40px;
+}
+
+.title {
   margin: 0;
-  color: #212B45;
+  font-family: var(--k-font-display);
+  font-size: clamp(44px, 6vw, 72px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--k-ink);
+}
+
+.title-highlight {
+  font-weight: 700;
+  color: var(--k-purple);
 }
 
 .subtitle {
-  margin: 0.25rem 0 0 0;
-  font-size: 0.875rem;
-  color: rgba(33, 43, 69, 0.5);
+  margin: 12px 0 0;
+  font-size: 18px;
+  color: var(--k-slate);
 }
 
-.quote-button {
-  margin-top: 1rem;
-  padding: 0.625rem 1.25rem;
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: rgba(33, 43, 69, 0.6);
-  background: transparent;
-  border: 1px solid rgba(33, 43, 69, 0.15);
-  border-radius: 8px;
-  cursor: pointer;
-  transition: all 0.15s ease;
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 40px 0 24px;
 }
 
-.quote-button:hover {
-  color: #667eea;
-  border-color: #667eea;
-  background: rgba(102, 126, 234, 0.05);
+.footer {
+  padding-top: 8px;
+  padding-bottom: 28px;
+  font-size: 13px;
+  color: var(--k-slate);
 }
 
-@media (max-width: 768px) {
-  .app {
-    flex-direction: column;
-    height: auto;
-    min-height: 100vh;
+.footer a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.footer a:hover {
+  color: var(--k-ink);
+}
+
+/* The Kertos » motif, barely visible in the bottom-right corner */
+.chevron-watermark {
+  position: absolute;
+  right: -60px;
+  bottom: -40px;
+  width: 520px;
+  height: auto;
+  pointer-events: none;
+}
+
+.chevron-watermark path {
+  fill: var(--k-lilac-2);
+  opacity: 0.45;
+}
+
+.chevron-watermark path:nth-child(3) {
+  fill: var(--k-lilac);
+}
+
+@media (max-width: 800px) {
+  .category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .topbar,
+  .page,
+  .footer {
+    padding-left: 16px;
+    padding-right: 16px;
   }
 
-  .sidebar {
-    width: 100%;
-    order: 2;
-    justify-content: center;
-    padding: 1.5rem;
-    border-right: none;
-    border-top: 1px solid rgba(33, 43, 69, 0.08);
+  .page {
+    padding-top: 36px;
   }
 
-  .main-content {
-    padding: 1.5rem;
-    flex: none;
+  .category-grid {
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  .chevron-watermark {
+    display: none;
   }
 }

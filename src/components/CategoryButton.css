@@ -1,0 +1,68 @@
+/* Shared by CategoryButton and MustacheButton */
+
+.category-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-height: 176px;
+  padding: 24px 16px 20px;
+  font: inherit;
+  text-align: center;
+  color: var(--k-ink);
+  background: var(--k-white);
+  border: 1px solid var(--k-border);
+  border-radius: var(--k-radius);
+  box-shadow: var(--k-shadow);
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.category-tile:hover {
+  border-color: var(--k-lilac);
+  transform: translateY(-2px);
+}
+
+.category-tile:active {
+  transform: translateY(0);
+}
+
+.category-tile:focus-visible {
+  outline: 2px solid var(--k-purple);
+  outline-offset: 3px;
+}
+
+.category-tile[aria-pressed='true'] {
+  background: var(--k-lilac-3);
+  border-color: var(--k-purple);
+  box-shadow: none;
+}
+
+.tile-icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 10px;
+  color: var(--k-purple);
+  background: var(--k-lilac-3);
+  border-radius: 50%;
+}
+
+.category-tile[aria-pressed='true'] .tile-icon {
+  background: var(--k-white);
+}
+
+.tile-label {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.tile-caption {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--k-slate);
+}

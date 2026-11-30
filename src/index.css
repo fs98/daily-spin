@@ -1,9 +1,33 @@
+/* Kertos brand tokens (from the Kertos brand kit). */
 :root {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --k-ink: #131c32; /* default text and logo */
+  --k-navy: #212b45;
+  --k-slate: #455172; /* muted text, captions */
+
+  --k-purple: #c289dc; /* the one accent colour */
+  --k-lilac: #e8b6ff;
+  --k-lilac-2: #f2d7ff;
+  --k-lilac-3: #f8e9ff; /* pill and tinted card backgrounds */
+
+  --k-white: #ffffff;
+  --k-grey: #f5f6fa; /* page background */
+  --k-border: #e8e8f0;
+
+  /* Space Grotesk for headlines. Inter stands in for TT Hoves, the licensed
+     body font, which can't be published in a public repo. Both fonts are
+     served from this site, not from Google, so visitors' IPs aren't shared. */
+  --k-font-display: 'Space Grotesk', 'Inter', system-ui, -apple-system, Arial, sans-serif;
+  --k-font-body: 'Inter', system-ui, -apple-system, Arial, sans-serif;
+
+  --k-radius: 14px;
+  --k-radius-sm: 8px;
+  --k-shadow: 0 8px 24px rgba(19, 28, 50, 0.06);
+
+  font-family: var(--k-font-body);
   line-height: 1.5;
   font-weight: 400;
-  color: #212B45;
-  background-color: #ffffff;
+  color: var(--k-ink);
+  background-color: var(--k-grey);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -14,25 +38,9 @@
 body {
   margin: 0;
   min-height: 100vh;
+  background-color: var(--k-grey);
 }
 
 #root {
   width: 100%;
-}
-
-button {
-  border: none;
-  padding: 0.875rem 2.5rem;
-  font-size: 0.875rem;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #b84de0;
-  color: white;
-  cursor: pointer;
-  border-radius: 8px;
-  transition: opacity 0.15s;
-}
-
-button:hover {
-  opacity: 0.85;
 }

@@ -1,16 +1,47 @@
-# React + Vite
+# Daily Spin
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A Kertos-branded quote button for the daily meeting. Pick a category and get a quote.
 
-Currently, two official plugins are available:
+Live site: https://fs98.github.io/daily-spin/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Categories
 
-## React Compiler
+| Button | Where the quotes come from |
+| --- | --- |
+| Motivation | [ZenQuotes](https://zenquotes.io/). A GitHub workflow downloads 50 new quotes into `public/quotes.json` every Monday at 06:00 UTC. Don't edit that file by hand, it gets replaced. |
+| Steve Harvey | `src/quotes/steve-harvey.json` |
+| Celebrities | `src/quotes/celebrities.json` |
+| Tech | `src/quotes/tech.json` |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Each button deals quotes like a shuffled deck, so nothing repeats until the whole list has been shown.
 
-## Expanding the ESLint configuration
+## Adding a quote
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Open the JSON file for the category and add a line in this format:
+
+```json
+{ "quote": "The quote text.", "author": "Who said it" },
+```
+
+Every line needs a comma at the end, except the last one in the list.
+
+To add a whole new button, add an entry to `src/categories.js`.
+
+## Running it locally
+
+```bash
+npm install
+npm run dev
+```
+
+Then open http://localhost:5173/daily-spin/
+
+## Deploying
+
+Every push to `main` goes live within about a minute (`.github/workflows/static.yml`). There is no staging, so check changes locally first.
+
+## Brand notes
+
+- Colours, logo and layout follow the Kertos brand kit. Colour values are in `src/index.css`.
+- Headlines use Space Grotesk. Body text uses Inter, the approved stand-in for TT Hoves. TT Hoves is licensed to Kertos and must not be published in a public repo.
+- Fonts are bundled with the site instead of loaded from Google Fonts, so visitors' IP addresses are not sent to Google.
