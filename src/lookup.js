@@ -52,7 +52,8 @@ const LEGAL_PHRASES = String.raw`\b(?:was|were|had been|has been|is|got|been|bei
 const SKIP_SECTIONS =
   /^(references|notes|citations|sources|bibliography|further reading|external links|see also|works|selected works|filmography|discography|awards|honou?rs|publications)\b/i
 
-const MAX_MENTIONS = 5
+// The panel shows the first two and keeps the rest behind "Show more"
+const MAX_MENTIONS = 10
 
 export function wikipediaUrl(title, section) {
   const page = encodeURIComponent(title.replace(/ /g, '_'))

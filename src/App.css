@@ -18,30 +18,42 @@
   padding-right: 32px;
 }
 
+/* Logo, a thin divider, then the app name, all on one line */
 .topbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
   padding-top: 28px;
 }
 
 .topbar-logo {
   display: block;
+  flex: none;
   width: 104px;
   height: auto;
   color: var(--k-ink);
 }
 
+.topbar-divider {
+  flex: none;
+  width: 1px;
+  height: 28px;
+  background: var(--k-border);
+}
+
 .page {
   flex: 1;
-  padding-top: 56px;
+  padding-top: 8px;
   padding-bottom: 40px;
 }
 
 .title {
   margin: 0;
   font-family: var(--k-font-display);
-  font-size: clamp(44px, 6vw, 72px);
+  font-size: 28px;
   font-weight: 500;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+  line-height: 1;
+  letter-spacing: -0.01em;
   color: var(--k-ink);
 }
 
@@ -50,17 +62,12 @@
   color: var(--k-purple);
 }
 
-.subtitle {
-  margin: 12px 0 0;
-  font-size: 18px;
-  color: var(--k-slate);
-}
-
+/* One row of six on wide screens, two rows of three below that */
 .category-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  margin: 40px 0 24px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  margin: 28px 0 20px;
 }
 
 .footer {
@@ -99,9 +106,9 @@
   fill: var(--k-lilac);
 }
 
-@media (max-width: 800px) {
+@media (max-width: 1040px) {
   .category-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -113,13 +120,29 @@
     padding-right: 16px;
   }
 
+  .topbar {
+    gap: 12px;
+  }
+
+  .topbar-logo {
+    width: 88px;
+  }
+
+  .topbar-divider {
+    height: 22px;
+  }
+
+  .title {
+    font-size: 22px;
+  }
+
   .page {
-    padding-top: 36px;
+    padding-top: 0;
   }
 
   .category-grid {
-    gap: 12px;
-    margin-top: 28px;
+    gap: 8px;
+    margin: 20px 0 16px;
   }
 
   .chevron-watermark {

@@ -1,20 +1,35 @@
+import { useState } from 'react'
 import './CategoryButton.css'
 
+// One compact category button. It shows either a line icon or, for
+// categories with `art` (the mustache, the bobblehead), a small drawing
+// that plays its animation on every click.
 function CategoryButton({ category, isActive, onClick }) {
-  const Icon = category.icon
+  const [isAnimating, setIsAnimating] = useState(false)
+  const { art: Art, icon: Icon } = category
+
+  const handleClick = () => {
+    setIsAnimating(true)
+    onClick()
+  }
 
   return (
     <button
       type="button"
-      className="category-tile"
+      className="category-chip"
       aria-pressed={isActive}
-      onClick={onClick}
+      onClick={handleClick}
     >
-      <span className="tile-icon">
-        <Icon />
-      </span>
-      <span className="tile-label">{category.label}</span>
-      <span className="tile-caption">{category.caption}</span>
+      {Art ? (
+        <span className="chip-art">
+          <Art isAnimating={isAnimating} onAnimationEnd={() => setIsAnimating(false)} />
+        </span>
+      ) : (
+        <span className="chip-icon">
+          <Icon />
+        </span>
+      )}
+      <span className="chip-label">{category.label}</span>
     </button>
   )
 }

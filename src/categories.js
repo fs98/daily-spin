@@ -5,7 +5,7 @@ import theOffice from './quotes/the-office.json'
 import memes from './quotes/memes.json'
 import { RocketIcon, SmileIcon, StarIcon, TerminalIcon } from './components/icons'
 import Mustache from './components/art/Mustache'
-import JelloStapler from './components/art/JelloStapler'
+import Bobblehead from './components/art/Bobblehead'
 
 // Motivation quotes come from ZenQuotes. A GitHub workflow downloads a fresh
 // batch into public/quotes.json every Monday (see .github/workflows/fetch-quotes.yml).
@@ -23,48 +23,42 @@ async function loadZenQuotes() {
 }
 
 // The buttons on the page, in order. The hand-picked lists live in src/quotes/.
-// A category with `art` gets a drawing as its button instead of a card with an icon.
-// On a three-column screen the two drawings sit in the middle column.
+// A category with `art` shows a small animated drawing instead of a line icon.
+
 export const CATEGORIES = [
   {
     id: 'motivation',
     label: 'Motivation',
-    caption: 'The classics, refreshed every Monday',
     icon: RocketIcon,
     load: loadZenQuotes,
   },
   {
     id: 'steve-harvey',
     label: 'Steve Harvey',
-    caption: 'Life advice from the Family Feud host',
     art: Mustache,
     load: async () => steveHarvey,
   },
   {
     id: 'celebrities',
     label: 'Celebrities',
-    caption: 'Stars, sitcoms and movie classics',
     icon: StarIcon,
     load: async () => celebrities,
   },
   {
     id: 'tech',
     label: 'Tech',
-    caption: 'Bugs, estimates and deadlines',
     icon: TerminalIcon,
     load: async () => tech,
   },
   {
     id: 'the-office',
     label: 'The Office',
-    caption: 'Management wisdom from Scranton',
-    art: JelloStapler,
+    art: Bobblehead,
     load: async () => theOffice,
   },
   {
     id: 'memes',
     label: 'Memes',
-    caption: 'Internet classics, some in a work edition',
     icon: SmileIcon,
     load: async () => memes,
   },

@@ -1,8 +1,7 @@
 .mustache {
-  /* 60px tall + 6px gap = the 66px drawing area of a shaped tile */
-  width: 150px;
-  height: 60px;
-  margin: 0 0 6px;
+  width: 46px;
+  height: 19px;
+  overflow: visible;
   transform-origin: 50% 40%;
   transition: transform 0.2s ease;
 }
@@ -14,13 +13,13 @@
 .mustache-texture path {
   fill: none;
   stroke: var(--k-slate);
-  stroke-width: 1.5;
+  stroke-width: 2;
   stroke-linecap: round;
   opacity: 0.7;
 }
 
-.shaped-tile:hover .mustache {
-  transform: scale(1.06);
+.category-chip:hover .mustache {
+  transform: scale(1.1);
 }
 
 .mustache.is-animating {
@@ -33,13 +32,13 @@
     transform: rotate(0deg) scale(1);
   }
   20% {
-    transform: rotate(-8deg) scale(1.08);
+    transform: rotate(-10deg) scale(1.12);
   }
   40% {
-    transform: rotate(7deg) scale(1.08);
+    transform: rotate(9deg) scale(1.12);
   }
   60% {
-    transform: rotate(-5deg) scale(1.05);
+    transform: rotate(-6deg) scale(1.06);
   }
   80% {
     transform: rotate(3deg) scale(1.02);

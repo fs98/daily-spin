@@ -1,7 +1,6 @@
 import { useRef, useState } from 'react'
 import { CATEGORIES } from './categories'
 import CategoryButton from './components/CategoryButton'
-import ShapedButton from './components/ShapedButton'
 import QuoteCard from './components/QuoteCard'
 import KertosLogo from './components/KertosLogo'
 import './App.css'
@@ -73,26 +72,23 @@ function App() {
     <div className="app">
       <header className="topbar">
         <KertosLogo className="topbar-logo" />
-      </header>
-
-      <main className="page">
+        <span className="topbar-divider" aria-hidden="true" />
         <h1 className="title">
           Daily <span className="title-highlight">Spin</span>
         </h1>
-        <p className="subtitle">Pick a category to get a quote for today's daily.</p>
+      </header>
+
+      <main className="page">
 
         <div className="category-grid" role="group" aria-label="Quote categories">
-          {CATEGORIES.map((category) => {
-            const Button = category.art ? ShapedButton : CategoryButton
-            return (
-              <Button
-                key={category.id}
-                category={category}
-                isActive={category.id === activeId}
-                onClick={() => handlePick(category)}
-              />
-            )
-          })}
+          {CATEGORIES.map((category) => (
+            <CategoryButton
+              key={category.id}
+              category={category}
+              isActive={category.id === activeId}
+              onClick={() => handlePick(category)}
+            />
+          ))}
         </div>
 
         <QuoteCard
