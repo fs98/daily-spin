@@ -17,27 +17,29 @@
   color: var(--k-purple);
 }
 
-.shitty-button {
-  margin-top: 14px;
-  padding: 8px 14px;
+/* A quiet text link next to the name, so "Spin again" stays the only button */
+.shitty-link {
+  margin-left: 14px;
+  padding: 0;
   font: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--k-ink);
-  background: var(--k-white);
-  border: 1px solid var(--k-border);
-  border-radius: var(--k-radius-sm);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--k-slate);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: none;
+  border: none;
   cursor: pointer;
-  transition: border-color 0.15s ease;
 }
 
-.shitty-button:hover {
-  border-color: var(--k-purple);
+.shitty-link:hover {
+  color: var(--k-purple);
 }
 
-.shitty-button:focus-visible {
+.shitty-link:focus-visible {
   outline: 2px solid var(--k-purple);
-  outline-offset: 3px;
+  outline-offset: 2px;
+  border-radius: 2px;
 }
 
 /* The result panel: verdict, one sentence, a couple of lines, a quiet footer */

@@ -198,6 +198,7 @@ function CheckResult({ check, name }) {
 function AuthorInfo({ quote }) {
   const kind = getKind(quote)
   const [check, setCheck] = useState({ status: 'idle' })
+  const [isOpen, setIsOpen] = useState(false)
   const context = quote.context && <span className="author-context">, {quote.context}</span>
 
   if (kind === 'nobody') {
@@ -223,6 +224,17 @@ function AuthorInfo({ quote }) {
     }
   }
 
+  // The link next to the name opens the check, and closes it again.
+  // A result is kept, so reopening doesn't ask Wikipedia twice.
+  const toggleCheck = () => {
+    if (isOpen) {
+      setIsOpen(false)
+      return
+    }
+    setIsOpen(true)
+    if (check.status === 'idle' || check.status === 'error') runCheck()
+  }
+
   return (
     <div className="author-info">
       <p className="quote-author">
@@ -230,13 +242,17 @@ function AuthorInfo({ quote }) {
           {quote.author}
         </ExternalLink>
         {context}
+        <button
+          type="button"
+          className="shitty-link"
+          aria-expanded={isOpen}
+          onClick={toggleCheck}
+        >
+          {isOpen ? 'Hide check' : 'Is this a shitty human?'}
+        </button>
       </p>
 
-      {check.status === 'idle' ? (
-        <button type="button" className="shitty-button" onClick={runCheck}>
-          Is this a shitty human?
-        </button>
-      ) : (
+      {isOpen && (
         <div className="check-result" aria-live="polite">
           <CheckResult check={check} name={quote.author} />
         </div>
