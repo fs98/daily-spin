@@ -1,4 +1,5 @@
 import AuthorInfo from './AuthorInfo'
+import MemeGif from './MemeGif'
 import './QuoteCard.css'
 
 const MESSAGES = {
@@ -20,6 +21,7 @@ function QuoteCard({ status, quote, category, spinCount, onSpinAgain }) {
         <div className="quote-body" key={spinCount}>
           <span className="quote-eyebrow">{category.label}</span>
           <blockquote className="quote-text">{quote.quote}</blockquote>
+          {quote.gif && <MemeGif id={quote.gif} description={`${quote.author} GIF`} />}
           <AuthorInfo quote={quote} />
           <button type="button" className="spin-again" onClick={onSpinAgain}>
             Spin again

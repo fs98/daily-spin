@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { Fragment, useState } from 'react'
 import {
   checkPerson,
   googleUrl,
@@ -20,6 +20,15 @@ function profileUrl(quote, kind) {
   return quote.lookup ? wikipediaUrl(quote.lookup) : wikipediaSearchUrl(quote.author)
 }
 
+// The answer is neutral on purpose: it says what the record shows and leaves
+// the "shitty human" judgment to the reader.
+const VERDICTS = {
+  record: 'Criminal conviction on record.',
+  legal: 'Wikipedia mentions legal trouble.',
+  controversy: 'Wikipedia mentions accusations or controversy.',
+  clean: 'Nothing found on Wikipedia.',
+}
+
 function ExternalLink({ href, className, children }) {
   return (
     <a className={className} href={href} target="_blank" rel="noreferrer">
@@ -28,25 +37,78 @@ function ExternalLink({ href, className, children }) {
   )
 }
 
-function CheckedArticle({ result }) {
+function Evidence({ result }) {
   return (
-    <p className="check-source">
-      Checked: <ExternalLink href={result.url}>{result.title}</ExternalLink>
-      {result.description && `, ${result.description}`}
-    </p>
+    <>
+      <p className="check-source">
+        Checked: <ExternalLink href={result.url}>{result.title}</ExternalLink>
+        {result.description && `, ${result.description}`}
+      </p>
+
+      {result.convictions.length > 0 && (
+        <p className="check-text">
+          <strong>Convicted of</strong> (Wikidata): {result.convictions.join(', ')}
+        </p>
+      )}
+
+      {result.categories.length > 0 && (
+        <p className="check-text">
+          <strong>Wikipedia lists them under</strong>: {result.categories.join('; ')}
+        </p>
+      )}
+
+      {result.sections.length > 0 && (
+        <p className="check-text">
+          <strong>Sections</strong>:{' '}
+          {result.sections.map((section, i) => (
+            <Fragment key={section.heading}>
+              {i > 0 && ', '}
+              <ExternalLink href={section.url}>{section.heading}</ExternalLink>
+            </Fragment>
+          ))}
+        </p>
+      )}
+
+      {result.mentions.length > 0 && (
+        <ul className="check-mentions">
+          {result.mentions.map((mention, i) => (
+            <li key={i}>
+              {mention.before}
+              <mark>{mention.match}</mark>
+              {mention.after}{' '}
+              <ExternalLink className="check-section-link" href={mention.url}>
+                {mention.section}
+              </ExternalLink>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {result.moreMentions > 0 && (
+        <p className="check-text">
+          <ExternalLink href={result.url}>
+            {result.moreMentions} more {result.moreMentions === 1 ? 'mention' : 'mentions'} in
+            the article
+          </ExternalLink>
+        </p>
+      )}
+    </>
   )
 }
 
 function CheckResult({ check, name }) {
   const googleLink = (
-    <ExternalLink className="check-google" href={googleUrl(`"${name}" controversy`)}>
-      Search Google for controversies
+    <ExternalLink
+      className="check-google"
+      href={googleUrl(`"${name}" controversy OR scandal OR arrested OR convicted OR allegations`)}
+    >
+      Search Google for more
     </ExternalLink>
   )
 
   switch (check.status) {
     case 'loading':
-      return <p className="check-title">Checking Wikipedia...</p>
+      return <p className="check-title">Checking Wikipedia and Wikidata...</p>
 
     case 'character':
       return (
@@ -64,21 +126,17 @@ function CheckResult({ check, name }) {
         </>
       )
 
-    case 'flagged':
+    case 'record':
+    case 'legal':
+    case 'controversy':
       return (
         <>
-          <p className="check-title">Maybe. Wikipedia has a section on this.</p>
-          <CheckedArticle result={check.result} />
-          <ul className="check-flags">
-            {check.result.flags.map((flag) => (
-              <li key={flag.heading}>
-                <ExternalLink className="check-flag-heading" href={flag.url}>
-                  {flag.heading}
-                </ExternalLink>
-                {flag.excerpt && <span className="check-text"> {flag.excerpt}</span>}
-              </li>
-            ))}
-          </ul>
+          <p className="check-title">{VERDICTS[check.status]}</p>
+          <Evidence result={check.result} />
+          <p className="check-note">
+            Whether that makes them a shitty human is your call. Some lines can be about
+            someone else in the article.
+          </p>
           {googleLink}
         </>
       )
@@ -86,12 +144,12 @@ function CheckResult({ check, name }) {
     case 'clean':
       return (
         <>
-          <p className="check-title">Probably not. Nothing flagged on Wikipedia.</p>
-          <p className="check-text">
-            Their article has no section on controversies, legal trouble or crimes. That's
-            no guarantee.
+          <p className="check-title">{VERDICTS.clean}</p>
+          <Evidence result={check.result} />
+          <p className="check-note">
+            Their article mentions no convictions, arrests, accusations or controversy.
+            Wikipedia can still miss things.
           </p>
-          <CheckedArticle result={check.result} />
           {googleLink}
         </>
       )

@@ -36,15 +36,21 @@ Optional extras:
 | `context` | Shown after the name | `"context": "Amazon CTO"` |
 | `lookup` | The exact Wikipedia title, when the name alone is ambiguous. For memes, the Know Your Meme search term. | `"lookup": "Martin Fowler (software engineer)"` |
 | `kind` | `"character"` for fictional characters, `"meme"` for memes, `"nobody"` for authors like "The internet". Leave it out for real people. | `"kind": "character"` |
+| `gif` | A GIPHY GIF ID, shown under the quote with a "GIF via GIPHY" credit. The ID is the last part of the GIF's address on giphy.com: for `giphy.com/gifs/this-is-fine-Z1BTGhofioRxK` it's `Z1BTGhofioRxK`. The GIF stays on GIPHY; we never copy it into the repo. | `"gif": "Z1BTGhofioRxK"` |
 
 To add a whole new button, add an entry to `src/categories.js`.
 
 ## Author links and the "Is this a shitty human?" check
 
 - The author's name links to their Wikipedia article (memes link to Know Your Meme). A small Google link sits next to it.
-- "Is this a shitty human?" reads the person's English Wikipedia article. It looks for sections about controversies, legal trouble or crimes, and shows what it finds with links. If nothing turns up, it says so, and links to a Google search.
-- The check only knows what Wikipedia has as a section heading. It can miss things, so treat "nothing flagged" as no guarantee.
+- "Is this a shitty human?" collects evidence from three free sources, straight from the browser:
+  1. Wikidata's "convicted of" records
+  2. The categories Wikipedia files the person under, like "American people convicted of fraud"
+  3. The full text of their English Wikipedia article: section headings, and every sentence about the person that mentions arrests, accusations or controversy
+- It answers with one of: "Criminal conviction on record", "Wikipedia mentions legal trouble", "Wikipedia mentions accusations or controversy" or "Nothing found on Wikipedia". Then it shows the evidence with links, and a Google link for more.
+- It reports facts and leaves the judgment to you. It can't be 100% right: Wikipedia can be incomplete, a line can be about someone else, and a "conviction" can be unjust (Oscar Wilde was jailed for being gay).
 - Fictional characters and memes get a joke answer instead.
+- The logic lives in `src/lookup.js`.
 
 ## Running it locally
 

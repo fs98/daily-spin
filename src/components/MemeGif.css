@@ -1,0 +1,26 @@
+.meme-gif {
+  margin: 0 0 18px;
+}
+
+.meme-gif img {
+  display: block;
+  max-width: 100%;
+  max-height: 260px;
+  border-radius: 12px;
+  background: var(--k-lilac-3);
+}
+
+.meme-gif figcaption {
+  margin-top: 6px;
+  font-size: 12px;
+}
+
+.meme-gif a {
+  color: var(--k-slate);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.meme-gif a:hover {
+  color: var(--k-ink);
+}
