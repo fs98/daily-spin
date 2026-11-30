@@ -1,0 +1,110 @@
+.quote-author {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--k-slate);
+}
+
+.author-link {
+  color: var(--k-ink);
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: var(--k-purple);
+  text-underline-offset: 4px;
+}
+
+.author-link:hover {
+  color: var(--k-purple);
+}
+
+.author-google {
+  margin-left: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--k-slate);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.author-google:hover {
+  color: var(--k-ink);
+}
+
+.shitty-button {
+  margin-top: 14px;
+  padding: 8px 14px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--k-ink);
+  background: var(--k-white);
+  border: 1px solid var(--k-border);
+  border-radius: var(--k-radius-sm);
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.shitty-button:hover {
+  border-color: var(--k-purple);
+}
+
+.shitty-button:focus-visible {
+  outline: 2px solid var(--k-purple);
+  outline-offset: 3px;
+}
+
+.check-result {
+  margin-top: 14px;
+  padding: 16px 20px;
+  font-size: 14px;
+  line-height: 1.5;
+  background: var(--k-lilac-3);
+  border-radius: 12px;
+}
+
+.check-result p {
+  margin: 0;
+}
+
+.check-result p + p,
+.check-result p + ul,
+.check-result ul + a,
+.check-result p + a {
+  margin-top: 8px;
+}
+
+.check-result a {
+  color: var(--k-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.check-result a:hover {
+  color: var(--k-purple);
+}
+
+.check-title {
+  font-weight: 600;
+  color: var(--k-ink);
+}
+
+.check-text,
+.check-source {
+  color: var(--k-slate);
+}
+
+.check-flags {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.check-result .check-flag-heading {
+  font-weight: 600;
+}
+
+.check-google {
+  display: inline-block;
+}

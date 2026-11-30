@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { CATEGORIES } from './categories'
 import CategoryButton from './components/CategoryButton'
-import MustacheButton from './components/MustacheButton'
+import ShapedButton from './components/ShapedButton'
 import QuoteCard from './components/QuoteCard'
 import KertosLogo from './components/KertosLogo'
 import './App.css'
@@ -83,7 +83,7 @@ function App() {
 
         <div className="category-grid" role="group" aria-label="Quote categories">
           {CATEGORIES.map((category) => {
-            const Button = category.look === 'mustache' ? MustacheButton : CategoryButton
+            const Button = category.art ? ShapedButton : CategoryButton
             return (
               <Button
                 key={category.id}
@@ -108,6 +108,10 @@ function App() {
         Motivation quotes provided by{' '}
         <a href="https://zenquotes.io/" target="_blank" rel="noreferrer">
           ZenQuotes
+        </a>
+        . The shitty-human check reads{' '}
+        <a href="https://en.wikipedia.org/" target="_blank" rel="noreferrer">
+          Wikipedia
         </a>
         .
       </footer>

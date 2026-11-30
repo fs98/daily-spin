@@ -1,7 +1,11 @@
 import steveHarvey from './quotes/steve-harvey.json'
 import celebrities from './quotes/celebrities.json'
 import tech from './quotes/tech.json'
-import { RocketIcon, StarIcon, TerminalIcon } from './components/icons'
+import theOffice from './quotes/the-office.json'
+import memes from './quotes/memes.json'
+import { RocketIcon, SmileIcon, StarIcon, TerminalIcon } from './components/icons'
+import Mustache from './components/art/Mustache'
+import JelloStapler from './components/art/JelloStapler'
 
 // Motivation quotes come from ZenQuotes. A GitHub workflow downloads a fresh
 // batch into public/quotes.json every Monday (see .github/workflows/fetch-quotes.yml).
@@ -18,8 +22,9 @@ async function loadZenQuotes() {
   )
 }
 
-// The buttons on the page, in order. The other three lists live in src/quotes/
-// and are edited by hand.
+// The buttons on the page, in order. The hand-picked lists live in src/quotes/.
+// A category with `art` gets a drawing as its button instead of a card with an icon.
+// On a three-column screen the two drawings sit in the middle column.
 export const CATEGORIES = [
   {
     id: 'motivation',
@@ -32,21 +37,35 @@ export const CATEGORIES = [
     id: 'steve-harvey',
     label: 'Steve Harvey',
     caption: 'Life advice from the Family Feud host',
-    look: 'mustache',
+    art: Mustache,
     load: async () => steveHarvey,
   },
   {
     id: 'celebrities',
     label: 'Celebrities',
-    caption: 'Funny, doomish and silly',
+    caption: 'Stars, sitcoms and movie classics',
     icon: StarIcon,
     load: async () => celebrities,
   },
   {
     id: 'tech',
     label: 'Tech',
-    caption: 'Bugs, outages and bad predictions',
+    caption: 'Bugs, estimates and deadlines',
     icon: TerminalIcon,
     load: async () => tech,
+  },
+  {
+    id: 'the-office',
+    label: 'The Office',
+    caption: 'Management wisdom from Scranton',
+    art: JelloStapler,
+    load: async () => theOffice,
+  },
+  {
+    id: 'memes',
+    label: 'Memes',
+    caption: 'Internet classics, some in a work edition',
+    icon: SmileIcon,
+    load: async () => memes,
   },
 ]

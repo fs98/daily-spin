@@ -1,3 +1,4 @@
+import AuthorInfo from './AuthorInfo'
 import './QuoteCard.css'
 
 const MESSAGES = {
@@ -14,11 +15,12 @@ function QuoteCard({ status, quote, category, spinCount, onSpinAgain }) {
       </span>
 
       {status === 'ready' && quote ? (
-        // The key makes React redraw the quote, which replays the fade-in.
+        // The key makes React redraw the quote, which replays the fade-in
+        // and resets the shitty-human check.
         <div className="quote-body" key={spinCount}>
           <span className="quote-eyebrow">{category.label}</span>
           <blockquote className="quote-text">{quote.quote}</blockquote>
-          <p className="quote-author">{quote.author}</p>
+          <AuthorInfo quote={quote} />
           <button type="button" className="spin-again" onClick={onSpinAgain}>
             Spin again
           </button>

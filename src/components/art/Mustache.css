@@ -1,16 +1,5 @@
-/* The mustache tile has no card around it: the mustache itself is the button. */
-.mustache-tile {
-  background: transparent;
-  border-color: transparent;
-  box-shadow: none;
-}
-
-.mustache-tile:not([aria-pressed='true']):hover {
-  border-color: transparent;
-}
-
 .mustache {
-  /* 60px tall + 6px gap lines the label up with the icon tiles next to it */
+  /* 60px tall + 6px gap = the 66px drawing area of a shaped tile */
   width: 150px;
   height: 60px;
   margin: 0 0 6px;
@@ -30,11 +19,11 @@
   opacity: 0.7;
 }
 
-.mustache-tile:hover .mustache {
+.shaped-tile:hover .mustache {
   transform: scale(1.06);
 }
 
-.mustache.is-wiggling {
+.mustache.is-animating {
   animation: mustache-wiggle 0.6s ease-in-out;
 }
 
@@ -58,7 +47,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mustache.is-wiggling {
+  .mustache.is-animating {
     animation: none;
   }
 }

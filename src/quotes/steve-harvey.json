@@ -1,13 +1,11 @@
 [
   { "quote": "When you jump, the parachute's not going to open right away. But it ain't going to open if you don't jump.", "author": "Steve Harvey" },
   { "quote": "Every successful person has had to jump.", "author": "Steve Harvey" },
+  { "quote": "There will be bumps, cuts and bruises along the way. Jump anyway.", "author": "Steve Harvey", "context": "paraphrased" },
   { "quote": "Your gift is the thing you do the absolute best with the least amount of effort.", "author": "Steve Harvey" },
   { "quote": "Your dream has to be bigger than your fear.", "author": "Steve Harvey" },
-  { "quote": "You cannot tell big dreams to small-minded people.", "author": "Steve Harvey" },
   { "quote": "Your career is what you're paid for. Your calling is what you're made for.", "author": "Steve Harvey" },
   { "quote": "You can be happy, or you can be right.", "author": "Steve Harvey" },
-  { "quote": "I am from the hood. I never had nothing. Now that I have something, I must give back.", "author": "Steve Harvey" },
-  { "quote": "There will be bumps, cuts and bruises along the way. Jump anyway.", "author": "Steve Harvey (paraphrased)" },
-  { "quote": "We asked 100 people. Top answers are on the board.", "author": "Steve Harvey, Family Feud" },
-  { "quote": "Survey says!", "author": "Steve Harvey, Family Feud" }
+  { "quote": "We asked 100 people. Top answers are on the board.", "author": "Steve Harvey", "context": "Family Feud" },
+  { "quote": "Survey says!", "author": "Steve Harvey", "context": "Family Feud" }
 ]
